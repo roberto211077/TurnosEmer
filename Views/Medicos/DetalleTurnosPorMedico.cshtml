@@ -1,0 +1,75 @@
+﻿@using System.Globalization
+@model ReporteTurnosDetallados
+
+<h4>
+	<a asp-route-mes="@ViewBag.mesAnterior" asp-route-ano="@ViewBag.anoAnterior" class="btn btn-secondary">
+		<i class="bi bi-chevron-left"></i>
+	</a>
+
+	@Model.FechaInicio.ToString("MMM", CultureInfo.CreateSpecificCulture("es-ES")) - @Model.FechaInicio.Year
+
+	<a asp-route-mes="@ViewBag.mesPosterior" asp-route-ano="@ViewBag.anoPosterior" class="btn btn-secondary">
+		<i class="bi bi-chevron-right"></i>
+	</a>
+</h4>
+
+
+@if (Model.TurnosAgrupados.Count() == 0)
+{
+	<h5>No hay datos para mostrar</h5>
+}
+else
+{
+	<table class="table">
+		<tbody>
+			@foreach (var turnoAgrupado in Model.TurnosAgrupados)
+			{				
+				<tr style="background-color: lightblue; font-size:26px">
+					<td colspan="3">
+
+						@if (turnoAgrupado.FechaTurno < DateTime.Now)
+						{
+							<span style="background-color: darkgoldenrod">
+								@turnoAgrupado.FechaTurno.Day
+								<span class="badge bg-secondary">
+									@turnoAgrupado.FechaTurno.ToString("ddd", CultureInfo.CreateSpecificCulture("es-ES"))
+								</span>
+								<span class="badge bg-success">
+									@turnoAgrupado.FechaTurno.Hour : @turnoAgrupado.FechaTurno.Minute
+								</span>
+							</span>
+						}
+						else
+						{
+							@turnoAgrupado.FechaTurno.Day
+							<span class="badge bg-secondary">
+								@turnoAgrupado.FechaTurno.ToString("ddd", CultureInfo.CreateSpecificCulture("es-ES"))
+							</span>
+							<span class="badge bg-success">
+								@turnoAgrupado.FechaTurno.Hour : @turnoAgrupado.FechaTurno.Minute
+							</span>
+						}
+
+					</td>
+				</tr>
+
+				@foreach (var turno in turnoAgrupado.Turnos)
+				{
+					<tr style="vertical-align: middle">						
+						<td>
+							<i class="bi bi-person-lines-fill fs-5"></i>
+							<a asp-controller="turnos" asp-action="Editar" asp-route-id="@turno.Id" asp-route-urlRetorno="@ViewBag.urlRetorno">
+								<i class="bi-pencil fs-6"></i>
+							</a>
+						</td>
+
+						
+						<td><span class="fs-5">Paciente: </span></td>
+						<td><span class="fs-5">@turno.Paciente, @turno.PacienteNombre</span></td>
+					</tr>
+				}
+			}
+		</tbody>
+	</table>
+}
+

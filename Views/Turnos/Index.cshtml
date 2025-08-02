@@ -1,0 +1,41 @@
+﻿@using TurnosEmer.Servicios
+@model ReporteTurnosDetallados
+
+
+@{
+	ViewData["Title"] = "Reporte Diario";
+}
+
+<h1>Turnos</h1>
+
+
+
+@if (User.IsInRole(Constantes.RolAdmin) @* || User.IsInRole(Constantes.RolSecretaria) *@)
+{
+	<a asp-action="Crear" class="btn btn-primary mb-3">Alta Turno</a>
+}
+
+<div class="row">
+	
+	<div class="mb-3 col-auto">
+		<select asp-for="@Model.VerTodosTurnos" id="todosTurnos" class="form-select">			
+			<option value="true">Turnos pendientes</option>
+			<option value="false">Todos los turnos</option>
+		</select>
+	</div>
+</div>
+
+
+<partial name="_ReporteTurnosDetallados" model="Model"></partial>
+
+
+@section Scripts {
+	<script>
+		$("#todosTurnos").change(function (){
+			const verTurnos = $(this).val();
+			//location.href = `@Url.Action("Index", "TurnosEmer")?pagina=1&recordsPorPagina=${recordPorPagina}`;
+
+			location.href = `/turnos?verTodosTurnos=${verTurnos}`;
+		})
+	</script>
+}

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Medico>
+@using TurnosEmer.Servicios
+
+@{
+	ViewData["Title"] = "Medicos";
+}
+
+
+<h1>Medicos</h1>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">Alta Medico</a>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>Acciones</th>
+			<th>Nombre</th>
+			<th>Apellido</th>
+			<th>Dni</th>
+			<th>Especialidad</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var medico in Model)
+		{
+			<tr>				
+					<td>
+
+						<a asp-controller="Medicos" asp-action="Editar" asp-route-id="@medico.Id" asp-route-urlRetorno="@ViewBag.urlRetorno">
+							<i class="bi-pencil"></i>
+						</a>
+					@if (User.IsInRole(Constantes.RolAdmin))
+					{
+						<a asp-controller="Medicos" asp-action="Borrar" asp-route-id="@medico.Id" asp-route-urlRetorno="@ViewBag.urlRetorno">
+							<i class="bi bi-trash" style="color:red"></i>
+						</a>
+					}
+						
+						<a asp-controller="Medicos" asp-action="Detalle" asp-route-id="@medico.Id" asp-route-urlRetorno="@ViewBag.urlRetorno">
+							<i class="bi bi-person-lines-fill"></i>
+						</a>						
+					</td>
+				
+				
+				<td>@medico.Nombre</td>
+				<td>@medico.Apellido</td>
+				<td>@medico.Dni</td>
+				<td>@medico.Especialidad</td>
+			</tr>
+		}
+	</tbody>
+
+</table>

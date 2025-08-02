@@ -1,0 +1,70 @@
+﻿@model Paciente
+
+@{
+	ViewData["Title"] = "Editar Paciente";
+}
+
+<h1>Editar Paciente: @Model.Apellido</h1>
+
+
+<div asp-validation-summary="ModelOnly" class="text-danger">
+</div>
+
+<form asp-action="Editar">
+
+	<input type="hidden" asp-for="Id" />
+
+	<div class="mb-3">
+		<label asp-for="Nombre" class="form-label"></label>
+		<input type="text" asp-for="Nombre" class="form-control " />
+		<span asp-validation-for="Nombre" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Apellido" class="form-label"></label>
+		<input type="text" asp-for="Apellido" class="form-control " />
+		<span asp-validation-for="Apellido" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Dni" class="form-label"></label>
+		<input type="number" asp-for="Dni" class="form-control" />
+		<span asp-validation-for="Dni" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="NumeroAfiliado" class="form-label"></label>
+		<input type="text" asp-for="NumeroAfiliado" class="form-control" />		
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="ObraSocial" class="form-label"></label>
+		<input type="text" asp-for="ObraSocial" class="form-control " />
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Telefono" class="form-label"></label>
+		<input type="text" asp-for="Telefono" class="form-control" />		
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Direccion" class="form-label"></label>
+		<input type="text" asp-for="Direccion" class="form-control" />		
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="AfiliadoConvenio" class="form-label"></label>
+		<input type="text" asp-for="AfiliadoConvenio" class="form-control " />
+	</div>
+
+
+
+
+	<button type="submit" class="btn btn-primary">Enviar</button>
+	<a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>
+
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>\\192.168.1.204\EmerTurnos</_PublishTargetUrl>
+    <History>True|2025-03-27T21:52:07.6364034Z||;True|2025-03-27T17:56:46.0265090-03:00||;False|2025-03-27T17:54:16.5370280-03:00||;True|2025-03-26T17:45:43.3619571-03:00||;True|2025-03-25T11:29:11.1120034-03:00||;True|2025-03-25T10:54:18.9271300-03:00||;True|2025-03-25T10:50:33.3575776-03:00||;True|2025-03-19T14:45:01.0479099-03:00||;True|2025-03-19T14:31:52.8210120-03:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,74 @@
+﻿@model TurnoCreacionViewModel
+
+@{
+	ViewData["Title"] = "Asignar Turnos";
+}
+
+<h1>Asignar Turno</h1>
+<hr />
+<form asp-action="Crear">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+	<div class="mb-3">
+		<label asp-for="PacienteId" class="form-label fs-5 fw-bold"></label>
+		<select asp-for="PacienteId" asp-items="Model.Pacientes" class="form-select" ></select>
+		<span asp-validation-for="PacienteId" class="text-danger"></span>
+		<span id="mensajeError" class="text-danger">@ViewBag.Paciente</span>
+
+		@* <label class="d-grid gap-3" id="IdPacienteNombre"></label>
+		<label id="IdPacienteDni"></label> *@
+	</div>	
+
+	
+
+	<div class="mb-3">
+		<label asp-for="MedicoId" class="form-label fs-5 fw-bold"></label>
+		<select asp-for="MedicoId" asp-items="Model.Medicos" class="form-select"></select>
+		<span asp-validation-for="MedicoId" class="text-danger"></span>
+	</div>
+
+
+	<div class="mb-3">
+		<label asp-for="FechaAsignada" class="form-label fs-5 fw-bold"></label>
+		<input asp-for="FechaAsignada" class="form-control" />
+		<span asp-validation-for="FechaAsignada" class="text-danger"></span>
+	</div>		
+
+	<div class="mb-3">
+		<label asp-for="ConsultaPractica" class="form-label fs-5 fw-bold"></label>
+		<input asp-for="ConsultaPractica" class="form-control"></input>		
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Coseguro" class="form-label fs-5 fw-bold"></label>
+		<input asp-for="Coseguro" class="form-control"></input>
+	</div>	
+
+	<div class="mb-3">
+		<label asp-for="Nota" class="form-label fs-5 fw-bold"></label>
+		<textarea asp-for="Nota" class="form-control"></textarea>
+		<span asp-validation-for="Nota" class="text-danger"></span>
+	</div>
+
+	<button class="btn btn-primary">Enviar</button>
+	<a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+
+</form>
+
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial"></partial>
+	<script src="~/js/FormularioTurnos.js" asp-append-version="true"></script>
+
+	<script>
+
+		const urlObtenerPaciente = '@Url.Action("ObtenerPaciente")';
+
+		$(function () {
+
+			inicializarFormularioTurnos(urlObtenerPaciente);
+			
+		})
+	</script>
+}
+

@@ -1,0 +1,103 @@
+﻿
+@{
+    ViewData["Title"] = "Reporte Calendario";
+    
+}
+
+<div id='calendar'></div>
+
+
+<div class="modal fade" id="modalTurnos" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Turnos del dia</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Medico</th>
+                            <th>Horario</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="modalTablaCuerpo">
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+	<script src="~/fullcalendar/dist/index.global.min.js"></script>   
+    <script> 
+
+        document.addEventListener('DOMContentLoaded', function() {
+          var calendarEl = document.getElementById('calendar');
+          var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'es',
+            timeZone: 'local',
+            // events: '/turnos/ObtenerTurnosCalendario',
+            events: '/medicos/ObtenerTurnosCalendarioPorMedico',
+
+            dateClick: async function(info){
+                await buscarTurnosPorFecha(info.dateStr);
+            }
+          });
+
+          calendar.render();
+        });
+
+        //alt + 96 
+        async function buscarTurnosPorFecha(fecha){
+
+            const response = await fetch(`/medicos/ObtenerTurnosPorFechaCalendarioMedico?fecha=${fecha}`,{
+                method: 'GET',
+                headers:{
+                    'Content-Type':'application/json'
+                }
+            });
+
+            const json1 = await response.json();
+
+             console.log(json1);
+
+
+           const filas = json1.map(turno =>{
+                const timestamp = Date.parse(turno.fechaAsignada);
+                const date2 = new Date(timestamp);
+                let h = date2.getHours();
+                let m = date2.getMinutes();
+               return `<tr>
+                        <td>${turno.paciente}, ${turno.pacienteNombre}</td>
+
+                        <td>${turno.medico}, ${turno.medicoNombre}</td>
+
+                        <td>${h}:${m} hs</td>
+                        
+                      </tr>`;
+            });
+
+            $("#modalTablaCuerpo").html(filas);
+            //$("#modalTablaFecha").html(fecha);
+            //$("#modalTablaPaciente").html(paciente);
+
+            const modalTurnos = new bootstrap.Modal(document.getElementById('modalTurnos'));
+            modalTurnos.show();
+            
+        }
+
+    </script>
+}

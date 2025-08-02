@@ -1,0 +1,28 @@
+﻿@model TurnoActualizacionViewModel
+
+@{
+	ViewData["Title"] = "Borrar Turnos";
+	var linkCancelar = Model.UrlRetorno ?? Url.Action("Index");
+}
+
+<h1>Borrar Turno</h1>
+
+<form asp-action="Borrar">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<input type="hidden" asp-for="Id" />
+	<input type="hidden" asp-for="PacienteAnteriorId" />
+	<input type="hidden" asp-for="MedicoAnteriorId" />
+	<input type="hidden" asp-for="UrlRetorno" />
+
+	<h2>Esta seguro que quiere borrar el turno??</h2>	
+
+	
+	<button class="btn btn-danger">Borrar</button>
+	
+	<a class="btn btn-secondary" href="@linkCancelar">Cancelar</a>
+
+</form>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial"></partial>
+}

@@ -1,0 +1,18 @@
+﻿namespace TurnosEmer.Models
+{
+    public class PaginacionRespuesta
+    {
+        public int Pagina { get; set; } = 1;
+        public int RecordsPorPagina { get; set; } = 2;
+        public int CantidadTotalRecords { get; set; }
+        public int CantidadTotalDePaginas => (int)Math.Ceiling((double)CantidadTotalRecords / RecordsPorPagina);
+        public string BaseURL { get; set; }
+
+        public string SearchText { get; set; } = string.Empty;
+    }
+
+    public class PaginacionRespuesta<T> : PaginacionRespuesta
+    {
+        public IEnumerable<T> Elementos { get; set; }
+    }
+}
